@@ -49,12 +49,12 @@ pip install -r requirements.txt
 
 1. calculating_htw.py: takes the manually digitized centerlines with right of way width data, and the 3d massing data set with building-heights, then buffers the road network, joins the ROW value to each building, and calculates `hw_ratio` (ROW width ÷ building height) for every building. 
    ```
-   python scripts/calculating_htw.py
+   python modules/calculating_htw.py
    ```
 
-2. bia_htw_score.py: buffers each BIA boundary by 800m, clips the buildings (`inputs/htw ratio.gpkg`) and centerlines (`inputs/toronto major roads.gpkg`) to that buffer, scores every building per the system outlined above, and aggregates to one area-weighted H:W score and rank per BIA.
+2. bia_htw_score.py: buffers each BIA boundary by 1000m, clips the buildings (`inputs/htw ratio.gpkg`) and centerlines (`inputs/toronto major roads.gpkg`) to that buffer, scores every building per the system outlined above, and aggregates to one area-weighted H:W score and rank per BIA.
    ```
-   python scripts/bia_htw_score.py
+   python modules/bia_htw_score.py
    ```
    Outputs (all under `outputs/`):
    - `buildings clipped to bia buffers.gpkg` — every building tagged with its BIA, `hw_ratio`, `htw_score`
@@ -63,6 +63,6 @@ pip install -r requirements.txt
 
 3. qgis_htw_layouts.py: for every BIA, builds a print-quality (297x210mm, 300dpi) map layout zoomed to that BIA's clipped buildings + centerlines, with the H:W Ratio / Right-of-Way legend and a bolded title showing the BIA's score rank, then exports it to PNG. Must be run with QGIS's own Python, not a regular venv:
    ```
-   "C:\Program Files\QGIS <version>\bin\python-qgis-ltr.bat" scripts\qgis_htw_layouts.py
+   & "C:\Program Files\QGIS 3.44.7\bin\python-qgis.bat" modules\visualization.py
    ```
    Exports to `outputs/<slug>/<slug>_htw_print_map.png`. Use the `LIMIT_TO` list near the top of the script to a handful of BIA names to test before running the full set of 86.

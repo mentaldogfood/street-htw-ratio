@@ -4,9 +4,9 @@ import numpy as np
 import shapely
 
 # ── Paths ────────────────────────────────────────────────────────────────────
-base_dir       = r"C:\Users\mental\OneDrive - University of Toronto\udsc cui\walkability playbook\street height to width ratio"
-bia_path       = base_dir + r"\inputs\all bia boundaries.geojson"
+base_dir       = r"C:\Users\menta\OneDrive - University of Toronto\udsc cui\walkability playbook\street height to width ratio\street-htw-ratio"
 buildings_path = base_dir + r"\inputs\htw ratio.gpkg"
+bia_path      = base_dir + r"\inputs\all bia boundaries.geojson"
 roads_path     = base_dir + r"\inputs\toronto major roads.gpkg"
 roads_layer    = "toronto_major_roads_centerline_dataset_version__centerline_epsg26917__centreline__version_2__4326"
 
@@ -17,7 +17,7 @@ out_scores_xlsx      = base_dir + r"\outputs\bia htw scores.xlsx"
 
 # ── Params ───────────────────────────────────────────────────────────────────
 TARGET_CRS  = "EPSG:32617"   # metric UTM 17N, matches htw ratio.gpkg
-BUFFER_M    = 800            # study area extends 800m outside each BIA boundary
+BUFFER_M    = 1000            # study area extends 1000m outside each BIA boundary
 BIA_ID_COL  = "AREA_NAME"
 
 # H:W enclosure score: hw_ratio here = ROW width / building height (W:H).
@@ -52,7 +52,7 @@ print(f"BIAs:      {len(bia)}")
 print(f"Buildings: {len(buildings)}")
 print(f"Roads:     {len(roads)}")
 
-# ── Build 800m buffer zone per BIA ────────────────────────────────────────────
+# ── Build 1000m buffer zone per BIA ────────────────────────────────────────────
 bia_buffers = bia.copy()
 bia_buffers["geometry"] = bia.geometry.buffer(BUFFER_M)
 
